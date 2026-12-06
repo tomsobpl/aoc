@@ -1,0 +1,9 @@
+[package]
+name = "aoc-cli"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+aoc-core.workspace = true
+aoc-solutions.workspace = true
+clap.workspace = true

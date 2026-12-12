@@ -28,7 +28,15 @@ fn main() {
             }
 
             let storage = FileStorage::new("./var/");
-            Task::new(solution.unwrap(), &storage).solve();
+            let results = Task::new(solution.unwrap(), &storage).solve();
+
+            for r in results {
+                println!(
+                    "Answer: {} computed in {:?}",
+                    r.computation_result.unwrap(),
+                    r.computation_duration.unwrap()
+                );
+            }
         }
         None => println!("No command provided"),
     }

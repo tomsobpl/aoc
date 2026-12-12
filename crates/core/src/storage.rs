@@ -6,7 +6,13 @@ mod sqlite;
 pub use file::FileStorage;
 
 pub trait Storage {
-    fn get_answer_for_task(&self, year: u16, day: u8, part: TaskPart) -> Option<String>;
+    fn get_answer_for_task(
+        &self,
+        year: u16,
+        day: u8,
+        part: TaskPart,
+        input_kind: TaskInputKind,
+    ) -> Option<String>;
     fn get_input_for_task(
         &self,
         year: u16,

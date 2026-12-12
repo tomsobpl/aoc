@@ -4,7 +4,7 @@ use quote::quote;
 use syn::{ItemStruct, LitInt, parse_macro_input};
 
 #[proc_macro_attribute]
-pub fn solution(args: TokenStream, input: TokenStream) -> TokenStream {
+pub fn solution(args: TokenStream, item: TokenStream) -> TokenStream {
     let mut year: Option<u16> = None;
     let mut day: Option<u8> = None;
 
@@ -25,7 +25,7 @@ pub fn solution(args: TokenStream, input: TokenStream) -> TokenStream {
     parse_macro_input!(args with arg_parser);
 
     // 2. Parse the item the attribute sits on
-    let item = parse_macro_input!(input as ItemStruct);
+    let item = parse_macro_input!(item as ItemStruct);
     let name = &item.ident;
 
     // 3. Validate

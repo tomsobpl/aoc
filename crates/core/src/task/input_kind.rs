@@ -1,8 +1,15 @@
 use std::fmt::{Display, Formatter};
 
+#[derive(Debug, PartialEq, Copy, Clone)]
 pub enum TaskInputKind {
     Live,
     Test,
+}
+
+impl TaskInputKind {
+    pub fn is_test(self) -> bool {
+        self == TaskInputKind::Test
+    }
 }
 
 impl Display for TaskInputKind {
